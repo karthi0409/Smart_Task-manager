@@ -1,8 +1,19 @@
-# TaskFlow - Task Management Application
+# Smart Task Manager - Professional Task Management with Secure Authentication
 
 ## Overview
 
-TaskFlow is a web-based task management application that allows users to create, manage, and track their personal tasks. The application features secure user authentication, personalized task management, and a clean, modern interface. Built with Flask and SQLite, it provides a lightweight yet robust solution for individual task organization with features like task completion tracking, due dates, and notes.
+Smart Task Manager is a sophisticated web-based task management application that combines secure user authentication with an intuitive, modern interface. Built with Flask and enhanced with priority-based task organization, smooth animations, and responsive design, it offers users a professional-grade solution for personal productivity. The application features priority levels, overdue task detection, and smooth UX transitions that create an engaging and efficient task management experience.
+
+## Recent Enhancements (August 21, 2025)
+
+### New Features Added
+- **Priority System**: Tasks now support Low, Medium, and High priority levels with visual indicators
+- **Overdue Detection**: Automatic detection and highlighting of overdue tasks
+- **Enhanced Animations**: Smooth fade-in animations for tasks, completion celebrations, and hover effects
+- **Professional Color Scheme**: Updated to use modern colors (#2c3e50, #f5f7fa, #4CAF50) for a sophisticated look
+- **Smart Task Ordering**: Tasks are automatically sorted by completion status, priority, and creation date
+- **Improved Typography**: Added Poppins font for enhanced readability and modern appearance
+- **Enhanced Button Interactions**: Added scaling and shadow effects on hover for better user feedback
 
 ## User Preferences
 

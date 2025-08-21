@@ -1,20 +1,26 @@
-/* Global Styles */
+/* Global Styles - Smart Task Manager Theme */
 :root {
-    --primary-color: #6366f1;
-    --primary-hover: #5b57f0;
+    --primary-color: #2c3e50;
+    --primary-hover: #34495e;
     --secondary-color: #64748b;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --warning-color: #f59e0b;
+    --success-color: #4CAF50;
+    --success-hover: #45a049;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
     --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
     --card-background: rgba(255, 255, 255, 0.95);
-    --text-primary: #1e293b;
+    --text-primary: #2c3e50;
     --text-secondary: #64748b;
+    --text-muted: #95a5a6;
     --border-color: #e2e8f0;
-    --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+    --shadow: 0 10px 25px rgba(44, 62, 80, 0.1);
+    --shadow-hover: 0 20px 40px rgba(44, 62, 80, 0.15);
     --border-radius: 16px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --priority-high: #e74c3c;
+    --priority-medium: #f39c12;
+    --priority-low: #3498db;
 }
 
 * {
@@ -24,11 +30,12 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--background);
     color: var(--text-primary);
     line-height: 1.6;
     min-height: 100vh;
+    font-weight: 400;
 }
 
 .app-wrapper {
@@ -144,8 +151,8 @@ body {
 
 .btn-primary:hover {
     background: var(--primary-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(44, 62, 80, 0.25);
 }
 
 .btn-auth {
@@ -330,6 +337,23 @@ body {
     gap: 1rem;
 }
 
+.task-title-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.task-card.overdue {
+    border-left: 4px solid var(--danger-color);
+    background: rgba(231, 76, 60, 0.02);
+}
+
 .task-title {
     font-size: 1.125rem;
     font-weight: 600;
@@ -510,7 +534,35 @@ body {
     background: #475569;
 }
 
-/* Animations */
+/* Priority Indicators */
+.priority-indicator {
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.priority-high {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--priority-high);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.priority-medium {
+    background: rgba(243, 156, 18, 0.1);
+    color: var(--priority-medium);
+    border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+.priority-low {
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--priority-low);
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+/* Enhanced Animations */
 @keyframes slideIn {
     from {
         opacity: 0;
@@ -522,14 +574,48 @@ body {
     }
 }
 
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 @keyframes completeBounce {
     0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
     50% { transform: scale(1.1); }
+    75% { transform: scale(1.05); }
     100% { transform: scale(1); }
 }
 
+@keyframes successPulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
 .task-complete-animation {
-    animation: completeBounce 0.3s ease-in-out;
+    animation: completeBounce 0.4s ease-in-out, successPulse 0.6s ease-out;
+}
+
+.task-add-animation {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.task-delete-animation {
+    animation: slideOut 0.3s ease-in forwards;
+}
+
+@keyframes slideOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%) scale(0.8);
+    }
 }
 
 /* Responsive Design */

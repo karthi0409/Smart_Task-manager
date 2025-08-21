@@ -13,6 +13,11 @@ class User(db.Model):
     # Relationship to tasks
     tasks = db.relationship('Task', backref='user', lazy=True, cascade='all, delete-orphan')
     
+    def __init__(self, username=None, **kwargs):
+        super().__init__(**kwargs)
+        if username:
+            self.username = username
+    
     def set_password(self, password):
         """Hash and set password"""
         self.password_hash = generate_password_hash(password)
@@ -32,11 +37,31 @@ class Task(db.Model):
     notes = db.Column(db.Text)
     due_date = db.Column(db.Date)
     completed = db.Column(db.Boolean, default=False, nullable=False)
+    priority = db.Column(db.String(20), default='medium', nullable=False)  # low, medium, high
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     # Foreign key to user
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    
+    def __init__(self, title=None, user_id=None, notes=None, due_date=None, priority='medium', **kwargs):
+        super().__init__(**kwargs)
+        if title:
+            self.title = title
+        if user_id:
+            self.user_id = user_id
+        if notes:
+            self.notes = notes
+        if due_date:
+            self.due_date = due_date
+        self.priority = priority
+    
+    @property
+    def is_overdue(self):
+        """Check if task is overdue"""
+        if self.due_date and not self.completed:
+            return datetime.now().date() > self.due_date
+        return False
     
     def __repr__(self):
         return f'<Task {self.title}>'

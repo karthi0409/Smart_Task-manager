@@ -75,7 +75,7 @@ def init_routes(app):
                 # Auto-login after registration
                 session['user_id'] = user.id
                 session['username'] = user.username
-                flash('Registration successful! Welcome to TaskFlow.', 'success')
+                flash('Registration successful! Welcome to Smart Task Manager.', 'success')
                 logging.debug(f"New user {username} registered and logged in")
                 return redirect(url_for('dashboard'))
             
@@ -94,7 +94,18 @@ def init_routes(app):
             return redirect(url_for('login'))
         
         user_id = session['user_id']
-        tasks = Task.query.filter_by(user_id=user_id).order_by(Task.completed.asc(), Task.created_at.desc()).all()
+        # Order by completion, then priority (high to low), then creation date
+        priority_order = db.case(
+            (Task.priority == 'high', 1),
+            (Task.priority == 'medium', 2),
+            (Task.priority == 'low', 3),
+            else_=2
+        )
+        tasks = Task.query.filter_by(user_id=user_id).order_by(
+            Task.completed.asc(), 
+            priority_order.asc(), 
+            Task.created_at.desc()
+        ).all()
         
         return render_template('dashboard.html', tasks=tasks)
     
@@ -107,11 +118,15 @@ def init_routes(app):
         title = request.form.get('title', '').strip()
         notes = request.form.get('notes', '').strip()
         due_date_str = request.form.get('due_date', '').strip()
+        priority = request.form.get('priority', 'medium').strip()
         
         # Validation
         if not title:
             flash('Task title is required.', 'error')
             return redirect(url_for('dashboard'))
+        
+        if priority not in ['low', 'medium', 'high']:
+            priority = 'medium'
         
         # Parse due date if provided
         due_date = None
@@ -128,12 +143,13 @@ def init_routes(app):
                 title=title,
                 notes=notes if notes else None,
                 due_date=due_date,
+                priority=priority,
                 user_id=session['user_id']
             )
             db.session.add(task)
             db.session.commit()
             flash('Task added successfully!', 'success')
-            logging.debug(f"Task '{title}' added for user {session['username']}")
+            logging.debug(f"Task '{title}' with priority '{priority}' added for user {session['username']}")
         
         except Exception as e:
             db.session.rollback()
@@ -156,11 +172,15 @@ def init_routes(app):
         title = request.form.get('title', '').strip()
         notes = request.form.get('notes', '').strip()
         due_date_str = request.form.get('due_date', '').strip()
+        priority = request.form.get('priority', 'medium').strip()
         
         # Validation
         if not title:
             flash('Task title is required.', 'error')
             return redirect(url_for('dashboard'))
+        
+        if priority not in ['low', 'medium', 'high']:
+            priority = 'medium'
         
         # Parse due date if provided
         due_date = None
@@ -176,6 +196,7 @@ def init_routes(app):
             task.title = title
             task.notes = notes if notes else None
             task.due_date = due_date
+            task.priority = priority
             db.session.commit()
             flash('Task updated successfully!', 'success')
             logging.debug(f"Task {task_id} updated for user {session['username']}")

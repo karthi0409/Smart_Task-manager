@@ -8,20 +8,25 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('TaskFlow initialized successfully');
 });
 
-// Animation utilities
+// Enhanced Animation utilities
 function initializeAnimations() {
+    // Add fade-in animation to existing task cards
+    document.querySelectorAll('.task-card').forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            card.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100); // Stagger animation
+    });
+    
     // Add smooth transitions to dynamically created elements
     const observer = new MutationObserver(function(mutations) {
         mutations.forEach(function(mutation) {
             mutation.addedNodes.forEach(function(node) {
                 if (node.nodeType === 1 && node.classList.contains('task-card')) {
-                    node.style.opacity = '0';
-                    node.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        node.style.transition = 'all 0.3s ease-out';
-                        node.style.opacity = '1';
-                        node.style.transform = 'translateY(0)';
-                    }, 50);
+                    node.classList.add('task-add-animation');
                 }
             });
         });
@@ -29,18 +34,39 @@ function initializeAnimations() {
     
     observer.observe(document.body, { childList: true, subtree: true });
     
-    // Animate task completion
+    // Enhanced task completion animation
     document.querySelectorAll('form[action*="toggle_task"]').forEach(form => {
         form.addEventListener('submit', function(e) {
+            e.preventDefault();
             const taskCard = this.closest('.task-card');
-            if (taskCard) {
-                taskCard.style.transition = 'all 0.3s ease-out';
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
+            if (taskCard && submitBtn) {
+                // Disable button temporarily
+                submitBtn.disabled = true;
+                
+                // Add completion animation
                 taskCard.classList.add('task-complete-animation');
                 
+                // Add success pulse to button
+                submitBtn.style.animation = 'successPulse 0.6s ease-out';
+                
+                // Submit the form after animation
                 setTimeout(() => {
-                    taskCard.classList.remove('task-complete-animation');
-                }, 300);
+                    this.submit();
+                }, 400);
             }
+        });
+    });
+    
+    // Add hover effects to buttons
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-1px) scale(1.02)';
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
         });
     });
 }
@@ -66,6 +92,7 @@ function editTask(taskId) {
     document.getElementById('editTitle').value = task.title;
     document.getElementById('editNotes').value = task.notes;
     document.getElementById('editDueDate').value = task.due_date;
+    document.getElementById('editPriority').value = task.priority;
     
     // Set form action
     form.action = `/edit_task/${taskId}`;

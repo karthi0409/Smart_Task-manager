@@ -1,0 +1,79 @@
+🌟 Professional Prompt – Smart Task Manager with Secure Auth & Smooth UX
+🎯 Goal
+
+Build a Smart Task Manager app that combines secure authentication, session-based personalization, and a sleek task dashboard — giving users a smooth, modern experience while managing their daily tasks.
+
+🔐 Authentication & Security
+
+Register Page → User signs up with username + password, stored securely with hashed encryption (Werkzeug).
+
+Login Page → Validates credentials and starts a session-based login.
+
+Error Handling → If login/register fails, show non-intrusive error messages with styled alerts (instead of page reload).
+
+Session Safety → Store only user_id in session, never plain text passwords.
+
+Logout → One click to end session and return to login screen.
+
+📝 Task Flow (User Dashboard)
+
+Private Task Lists → Each user sees only their own tasks.
+
+Features:
+✅ Add new tasks (with instant fade-in animation)
+✅ Edit tasks (inline or popup modal)
+✅ Delete tasks (with confirmation + smooth fade-out)
+✅ Mark as complete (✔️ strike-through with green animation)
+
+Error Handling → If DB fails, show clean error cards instead of breaking.
+
+🎨 UI & UX Uniqueness
+
+Consistent Theme → Minimal, professional color palette (#2c3e50, #f5f7fa, #4CAF50).
+
+Typography → Use modern fonts like Poppins / Inter.
+
+Animations →
+
+Smooth slide/fade transitions for tasks.
+
+Hover effects on buttons (subtle scaling + shadow).
+
+Responsive Design → Works on mobile, tablet, and desktop seamlessly.
+
+Personalized UI → Show username on the top-right corner.
+
+⚙️ Tech Stack
+
+Backend: Flask (routes, sessions, DB handling)
+
+Database: SQLite (lightweight + persistent)
+
+Frontend: Jinja2 Templates + HTML/CSS + Vanilla JS
+
+Styling: Custom CSS with modern layout, smooth transitions
+
+🚀 User Journey
+
+Open app → Redirects to Login Page
+
+No account? → Register
+
+Login → Redirected to Smart Task Dashboard
+
+Manage personal tasks (add, edit, delete, complete)
+
+Username shown in corner → Logout anytime
+
+Logout → Back to Login
+
+✨ Why Unique?
+Instead of a plain “To-Do List,” this project is a Smart Task Manager with:
+
+Polished UI (not boring forms)
+
+Personalized sessions
+
+Interactive animations for smooth experience
+
+Professional folderless simplicity → ready-to-run in Replit
