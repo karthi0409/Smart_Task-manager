@@ -1,0 +1,124 @@
+🚀 Professional Prompt – Secure Login, Registration & Task Flow App
+
+Goal
+Build a professional Task Flow (To-Do App) with user authentication, sessions, and per-user task management using Flask + SQLite + HTML/CSS/JS (or React frontend if preferred). The UI should be minimal, responsive, and consistent across pages with subtle animations.
+
+🔑 Authentication Flow
+
+Register Page
+
+Inputs: username, password.
+
+Store passwords securely with Werkzeug (generate_password_hash, check_password_hash).
+
+If username exists → show a non-blocking, styled error message.
+
+Login Page
+
+Inputs: username, password.
+
+On success → redirect to Task Flow (Dashboard).
+
+On failure → show an inline error (red accent, no page reload flicker).
+
+Session Handling
+
+Use Flask session; store only user_id (never passwords).
+
+Show the logged-in username at the top-right of the dashboard.
+
+Provide a Logout button that clears session and returns to Login.
+
+📝 Task Flow (Dashboard)
+
+Access Control
+
+Only authenticated users can access the dashboard.
+
+All operations (list, add, edit, delete, complete) are scoped to the current user.
+
+Features
+
+Add Task (title, optional notes, optional due date).
+
+Edit Task (inline or modal).
+
+Delete Task (with confirmation).
+
+Mark Complete (strike-through + subtle check animation).
+
+Client-side animations for add/remove/complete (CSS transitions or Framer Motion if React).
+
+Error Handling
+
+Show friendly inline messages for validation/DB errors (no raw stack traces).
+
+Prevent empty task submissions with frontend + backend validation.
+
+🛠 Tech Stack
+
+Option 1: Flask (Recommended for Replit)
+
+Flask for routing, auth, sessions, server-rendered pages (Jinja).
+
+SQLite for persistence (users, tasks).
+
+HTML/CSS/JS with clean transitions and responsive layout.
+
+Option 2: React + Flask API (Optional)
+
+React UI (Framer Motion for animations).
+
+Flask REST API for auth & tasks.
+
+SQLite for persistence.
+
+🔎 User Journey
+
+Visit app → redirected to Login.
+
+New user clicks Register → creates account.
+
+Login → redirected to Dashboard.
+
+Dashboard shows:
+
+Username (top-right)
+
+Personal task list (only current user’s)
+
+Form to Add Task
+
+Actions: Edit / Delete / Complete (animated)
+
+Click Logout → session cleared → back to Login.
+
+🎨 UI Guidelines
+
+Consistent background across login/register/dashboard (soft gradient or neutral, e.g., #f5f7fa or a subtle dark like #2c3e50).
+
+Cards with rounded corners (border-radius: 12–16px), soft shadows, generous padding.
+
+Buttons with hover transitions; primary color consistent (e.g., indigo/purple).
+
+Typography: Inter or Poppins.
+
+Forms: centered, clear labels/placeholders, focus outlines, error text beneath fields.
+
+Responsiveness: stack layout on mobile; comfortable hit targets.
+
+✅ Acceptance Criteria
+
+Passwords are hashed; no plaintext storage.
+
+Login/Logout/Register work end-to-end with sessions.
+
+Username is visible on dashboard top-right when logged in.
+
+Tasks are user-scoped (no leakage across users).
+
+Add/Edit/Delete/Complete all function with smooth animations.
+
+Errors are shown as inline, styled messages.
+
+Direct access to protected routes redirects to Login.
