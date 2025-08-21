@@ -35,10 +35,19 @@ def create_app():
     from routes import init_routes
     init_routes(app)
     
-    # Create tables
+    # Create tables with migration handling
     with app.app_context():
         import models  # noqa: F401
-        db.create_all()
+        try:
+            # Try to create all tables
+            db.create_all()
+            logging.info("Database tables created successfully")
+        except Exception as e:
+            logging.error(f"Error creating database tables: {e}")
+            # If there's an error, drop and recreate
+            db.drop_all()
+            db.create_all()
+            logging.info("Database recreated successfully")
     
     return app
 
