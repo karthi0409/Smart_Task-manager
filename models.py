@@ -7,16 +7,19 @@ class User(db.Model):
     
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
-    password_hash = db.Column(db.String(256), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=True)  # Allow null for existing users
+    password_hash = db.Column(db.String(256), nullable=True)  # Allow null for OAuth users
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     # Relationship to tasks
     tasks = db.relationship('Task', backref='user', lazy=True, cascade='all, delete-orphan')
     
-    def __init__(self, username=None, **kwargs):
+    def __init__(self, username=None, email=None, **kwargs):
         super().__init__(**kwargs)
         if username:
             self.username = username
+        if email:
+            self.email = email
     
     def set_password(self, password):
         """Hash and set password"""
