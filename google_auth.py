@@ -51,11 +51,14 @@ def login():
         google_provider_cfg = requests.get(GOOGLE_DISCOVERY_URL).json()
         authorization_endpoint = google_provider_cfg["authorization_endpoint"]
 
+        # Use the exact redirect URL
+        redirect_uri = f"https://{os.environ.get('REPLIT_DEV_DOMAIN')}/google_login/callback"
         request_uri = client.prepare_request_uri(
             authorization_endpoint,
-            redirect_uri=request.base_url.replace("http://", "https://") + "/callback",
+            redirect_uri=redirect_uri,
             scope=["openid", "email", "profile"],
         )
+        logging.debug(f"Using redirect URI: {redirect_uri}")
         return redirect(request_uri)
     except Exception as e:
         logging.error(f"Google OAuth error: {e}")
@@ -79,12 +82,15 @@ def callback():
         google_provider_cfg = requests.get(GOOGLE_DISCOVERY_URL).json()
         token_endpoint = google_provider_cfg["token_endpoint"]
 
+        # Use the exact redirect URL that matches Google Console
+        redirect_uri = f"https://{os.environ.get('REPLIT_DEV_DOMAIN')}/google_login/callback"
         token_url, headers, body = client.prepare_token_request(
             token_endpoint,
             authorization_response=request.url.replace("http://", "https://"),
-            redirect_url=request.base_url.replace("http://", "https://"),
+            redirect_url=redirect_uri,
             code=code,
         )
+        logging.debug(f"Token request using redirect URI: {redirect_uri}")
         
         token_response = requests.post(
             token_url,
