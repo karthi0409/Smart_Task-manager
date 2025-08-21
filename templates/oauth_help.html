@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Gmail Login Setup Help{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1 class="auth-title">
+            <i data-feather="settings"></i>
+            Gmail Login Setup
+        </h1>
+        
+        <div class="setup-instructions">
+            <h3>Google Console Setup Steps:</h3>
+            
+            <div class="step">
+                <strong>1. Go to Google Cloud Console</strong>
+                <p><a href="https://console.cloud.google.com/apis/credentials" target="_blank">https://console.cloud.google.com/apis/credentials</a></p>
+            </div>
+            
+            <div class="step">
+                <strong>2. Create/Edit OAuth 2.0 Client ID</strong>
+                <p>Click on your existing Client ID or "Create Credentials" → "OAuth 2.0 Client ID"</p>
+            </div>
+            
+            <div class="step">
+                <strong>3. Add Authorized Redirect URI</strong>
+                <p>In the "Authorized redirect URIs" section, add this EXACT URL:</p>
+                <div class="redirect-url">
+                    <code>{{ redirect_url }}</code>
+                    <button onclick="copyToClipboard('{{ redirect_url }}')" class="btn btn-sm btn-outline-primary">Copy</button>
+                </div>
+            </div>
+            
+            <div class="step">
+                <strong>4. Save and Wait</strong>
+                <p>Click "SAVE" and wait 2-3 minutes for changes to take effect</p>
+            </div>
+            
+            <div class="step">
+                <strong>5. Test Login</strong>
+                <p>Return to the <a href="{{ url_for('login') }}">login page</a> and try "Continue with Gmail"</p>
+            </div>
+        </div>
+        
+        <div class="troubleshooting mt-4">
+            <h4>Troubleshooting:</h4>
+            <ul>
+                <li>Make sure the URL matches EXACTLY (no extra spaces or characters)</li>
+                <li>Include https:// at the beginning</li>
+                <li>No trailing slash at the end</li>
+                <li>Wait a few minutes after saving in Google Console</li>
+                <li>Try clearing your browser cache</li>
+            </ul>
+        </div>
+        
+        <div class="auth-footer">
+            <p><a href="{{ url_for('login') }}" class="auth-link">← Back to Login</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+        alert('URL copied to clipboard!');
+    });
+}
+</script>
+
+<style>
+.setup-instructions {
+    text-align: left;
+    margin: 2rem 0;
+}
+
+.step {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #4285f4;
+}
+
+.redirect-url {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.redirect-url code {
+    flex: 1;
+    font-family: monospace;
+    font-size: 0.9rem;
+    word-break: break-all;
+}
+
+.troubleshooting {
+    background: #fff3cd;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+}
+
+.troubleshooting ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+</style>
+{% endblock %}

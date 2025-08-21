@@ -23,11 +23,15 @@ DEV_REDIRECT_URL = f'https://{os.environ.get("REPLIT_DEV_DOMAIN", "localhost")}/
 print(f"""
 🔐 Google OAuth Setup Instructions:
 1. Go to https://console.cloud.google.com/apis/credentials
-2. Create a new OAuth 2.0 Client ID
-3. Add this URL to Authorized redirect URIs: {DEV_REDIRECT_URL}
+2. Click on your OAuth 2.0 Client ID (or create new one)
+3. In 'Authorized redirect URIs' section, add EXACTLY this URL:
+   {DEV_REDIRECT_URL}
+4. Make sure to click 'SAVE' after adding the URL
+5. Wait a few minutes for changes to propagate
 
-For detailed instructions, see:
-https://docs.replit.com/additional-resources/google-auth-in-flask#set-up-your-oauth-app--client
+IMPORTANT: The URL must match EXACTLY (including https:// and no trailing slash)
+
+Current domain: {os.environ.get('REPLIT_DEV_DOMAIN')}
 """)
 
 # Initialize OAuth client
