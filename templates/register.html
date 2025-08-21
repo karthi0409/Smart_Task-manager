@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Register - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="auth-title">
+                <i data-feather="check-square" class="auth-icon"></i>
+                TaskFlow
+            </h1>
+            <p class="auth-subtitle">Create your account</p>
+        </div>
+        
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                            <i data-feather="{{ 'alert-circle' if category == 'error' else 'check-circle' }}"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" required 
+                       placeholder="Choose a username" value="{{ request.form.username or '' }}" 
+                       minlength="3">
+                <div class="form-text">Must be at least 3 characters long</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required 
+                       placeholder="Create a password" minlength="6">
+                <div class="form-text">Must be at least 6 characters long</div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-auth">
+                <i data-feather="user-plus"></i>
+                Create Account
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}" class="auth-link">Sign in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
