@@ -200,6 +200,27 @@ body {
     color: #991b1b;
 }
 
+/* Google Sign-in Button */
+.google-signin-btn {
+    transition: all 0.3s ease;
+    border: 2px solid #db4437;
+    color: #db4437;
+    font-weight: 600;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.google-signin-btn:hover {
+    background-color: #db4437;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(219, 68, 55, 0.3);
+    border-color: #db4437;
+}
+
 /* Dashboard Styles */
 .dashboard-container {
     min-height: 100vh;

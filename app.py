@@ -35,6 +35,14 @@ def create_app():
     from routes import init_routes
     init_routes(app)
     
+    # Register Google OAuth blueprint
+    try:
+        from google_auth import google_auth
+        app.register_blueprint(google_auth)
+        logging.info("Google OAuth integration enabled")
+    except Exception as e:
+        logging.warning(f"Google OAuth not available: {e}")
+    
     # Create tables with migration handling
     with app.app_context():
         import models  # noqa: F401
