@@ -14,6 +14,7 @@ Smart Task Manager is a sophisticated web-based task management application that
 - **Smart Task Ordering**: Tasks are automatically sorted by completion status, priority, and creation date
 - **Improved Typography**: Added Poppins font for enhanced readability and modern appearance
 - **Enhanced Button Interactions**: Added scaling and shadow effects on hover for better user feedback
+- **Gmail OAuth Integration**: Users can now sign in seamlessly using their Gmail accounts with secure OAuth 2.0 authentication
 
 ## User Preferences
 
