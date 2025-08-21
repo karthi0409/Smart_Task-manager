@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeModals();
     initializeFormValidation();
     
-    console.log('TaskFlow initialized successfully');
+    console.log('Smart Task Manager initialized successfully');
 });
 
 // Enhanced Animation utilities
@@ -362,4 +362,4 @@ setTimeout(() => {
     });
 }, 5000);
 
-console.log('TaskFlow JavaScript loaded successfully');
+console.log('Smart Task Manager JavaScript loaded successfully');

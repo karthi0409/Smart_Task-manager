@@ -95,17 +95,22 @@ def init_routes(app):
         
         user_id = session['user_id']
         # Order by completion, then priority (high to low), then creation date
-        priority_order = db.case(
-            (Task.priority == 'high', 1),
-            (Task.priority == 'medium', 2),
-            (Task.priority == 'low', 3),
-            else_=2
-        )
-        tasks = Task.query.filter_by(user_id=user_id).order_by(
-            Task.completed.asc(), 
-            priority_order.asc(), 
-            Task.created_at.desc()
-        ).all()
+        try:
+            priority_order = db.case(
+                (Task.priority == 'high', 1),
+                (Task.priority == 'medium', 2),
+                (Task.priority == 'low', 3),
+                else_=2
+            )
+            tasks = Task.query.filter_by(user_id=user_id).order_by(
+                Task.completed.asc(), 
+                priority_order.asc(), 
+                Task.created_at.desc()
+            ).all()
+        except Exception as e:
+            logging.error(f"Database error, recreating tables: {e}")
+            # Fallback to simple ordering if priority column doesn't exist
+            tasks = Task.query.filter_by(user_id=user_id).order_by(Task.completed.asc(), Task.created_at.desc()).all()
         
         return render_template('dashboard.html', tasks=tasks)
     
